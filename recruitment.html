@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruitment - Ex-Servicemen Contributory Health Scheme</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c5f2d;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            overflow: hidden;
+        }
+        
+        .animated-bg .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .animated-bg .shape-1 {
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 12s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-3 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            top: 50%;
+            left: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Header-specific styles */
+        .header-container {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .header-logo img {
+            height: 70px;
+            margin-right: 15px;
+        }
+        
+        .header-title {
+            text-align: center;
+            color: white;
+            flex-grow: 1;
+        }
+        
+        .header-title h1 {
+            font-size: 2.0rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-title p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        
+        .header-flag {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .header-flag img {
+            height: 70px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: auto;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            width: 100%;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+        }
+        
+        .nav-links a.home::before { content: '\f015'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.about::before { content: '\f05a'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.services::before { content: '\f0f1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.recruitment::before { content: '\f0b1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.locations::before { content: '\f3c5'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.contact::before { content: '\f0e0'; font-family: 'Font Awesome 5 Free'; }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #2a2a4e;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            min-width: 200px;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+        
+        .dropdown a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            color: #fff;
+            border-radius: 0;
+            text-shadow: none;
+            transform: none;
+        }
+        
+        .dropdown a:hover {
+            background: #ff00cc;
+        }
+        
+        .esm-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .esm-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .esm-btn::before {
+            content: '\f2bb';
+            font-family: 'Font Awesome 5 Free';
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        @media (max-width: 992px) {
+            .hamburger { 
+                display: block; 
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2a2a4e;
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+            
+            .nav-links.active { 
+                display: flex; 
+            }
+            
+            .dropdown { 
+                position: static; 
+                display: none;
+                width: 100%;
+                margin-top: 5px;
+            }
+            
+            .nav-links li:hover .dropdown {
+                display: block;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            padding: 200px 0;
+            background: linear-gradient(135deg, rgba(26, 58, 95, 0.9), rgba(44, 95, 45, 0.8)), 
+                        url('https://www.gconnect.in/gc22/wp-content/uploads/2024/06/echs-1.jpg') no-repeat center center;
+            background-size: cover;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 1.2s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Recruitment Section */
+        .recruitment-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .recruitment-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+        
+        .recruitment-content {
+            margin-bottom: 60px;
+        }
+        
+        .recruitment-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .recruitment-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        .job-openings {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .job-openings h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .job-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .job-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .medal-badge {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #ffd700, #b8860b);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 0 3px rgba(255, 255, 255, 0.8),
+                0 0 0 5px rgba(255, 215, 0, 0.6),
+                0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .medal-badge::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .medal-badge i {
+            color: #8b4513;
+            font-size: 1.8rem;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .medal-text {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .job-location {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .job-location i {
+            margin-right: 8px;
+            color: var(--secondary);
+        }
+        
+        .job-description {
+            margin-bottom: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .job-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .job-detail {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+        }
+        
+        .job-detail i {
+            margin-right: 8px;
+            color: var(--secondary);
+        }
+        
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .apply-btn {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .last-date {
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .application-process {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .application-process h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .step-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .step-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .eligibility-criteria {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .eligibility-criteria h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .criteria-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .criteria-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .criteria-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .criteria-icon i {
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .criteria-text {
+            flex-grow: 1;
+        }
+        
+        .criteria-text h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .criteria-text p {
+            margin-bottom: 0;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .important-dates {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .important-dates h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .dates-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .dates-table th,
+        .dates-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .dates-table th {
+            background-color: rgba(26, 58, 95, 0.05);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .dates-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .dates-table tr:hover {
+            background-color: rgba(26, 58, 95, 0.02);
+        }
+        
+        .contact-recruitment {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-recruitment h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(10px);
+            background-color: rgba(44, 95, 45, 0.05);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .contact-text p {
+            margin-bottom: 0;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        
+        .footer-widget h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-widget p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: all 0.3s;
+            z-index: -1;
+        }
+        
+        .social-links a:hover::before {
+            transform: scale(1);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .newsletter-form button {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .job-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .job-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header-container">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="https://up.yimg.com/ib/th/id/OIP.z_Bq882UDqCBsBJgItOJsAHaIx?pid=Api&rs=1&c=1&qlt=95&w=98&h=116" alt="Government of India Emblem">
+            </div>
+            
+            <div class="header-title">
+                <h1>EX-SERVICEMEN CONTRIBUTORY HEALTH SCHEME
+DEPT OF ESW, MINISTRY OF DEFENCE</h1>
+                <p>Ministry of Defence, Government of India</p>
+            </div>
+            
+            <div class="header-flag">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/800px-Flag_of_India.svg.png" alt="Indian National Flag">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="hamburger">☰</button>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html" class="home">Home</a>
+                </li>
+                <li>
+                    <a href="about.html" class="about">About</a>
+                </li>
+                <li>
+                    <a href="service.html" class="services">Services</a>
+                </li>
+                <li>
+                    <a href="recruitment.html" class="recruitment active">Recruitment</a>
+                </li>
+                <li>
+                    <a href="location.html" class="locations">Locations</a>
+                </li>
+                <li>
+                    <a href="contact.html" class="contact">Contact</a>
+                </li>
+                <li>
+                    <a href="esm-status.html" class="esm-btn">ESM Card Status</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Recruitment at ECHS</h1>
+                <p>Join our team and contribute to the healthcare of ex-servicemen</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Recruitment Section -->
+    <section class="recruitment-section">
+        <div class="recruitment-container">
+            <div class="section-title">
+                <h2>Career Opportunities</h2>
+            </div>
+            
+            <div class="recruitment-content">
+                <h3>Welcome to ECHS Recruitment</h3>
+                <p>Ex-Servicemen Contributory Health Scheme (ECHS) invites applications from eligible candidates for various positions across the country. We offer a challenging and rewarding work environment where you can contribute to the healthcare of our esteemed ex-servicemen and their dependents.</p>
+                <p>Our recruitment process is transparent, merit-based, and follows the guidelines set by the Government of India. We are looking for dedicated professionals who share our commitment to providing quality healthcare services.</p>
+            </div>
+            
+            <div class="job-openings">
+                <h3>Current Job Openings</h3>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            Medical Officer 
+                            <div class="medal-badge">
+                                <i class="fas fa-medal"></i>
+                                <span class="medal-text">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Delhi, Mumbai, Kolkata, Chennai</span>
+                    </div>
+                    <div class="job-description">
+                        We are looking for qualified Medical Officers to join our team at various ECHS Polyclinics. The selected candidates will be responsible for providing medical consultation and treatment to ECHS beneficiaries.
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>900 - 1,150 per month</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>MBBS with valid MCI registration</span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <a href="#" class="apply-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        <div class="last-date">Last Date: 15 November 2025</div>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            Lab Technician 
+                            <div class="medal-badge">
+                                <i class="fas fa-medal"></i>
+                                <span class="medal-text">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bangalore, Hyderabad, Pune, Ahmedabad</span>
+                    </div>
+                    <div class="job-description">
+                        We are seeking experienced Lab Technicians to perform laboratory tests and procedures at our ECHS diagnostic centers. The role involves accurate analysis of samples and maintaining laboratory equipment.
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>420 - 540 per month</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>DMLT or B.Sc in Medical Lab Technology</span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <a href="#" class="apply-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        <div class="last-date">Last Date: 30 November 2025</div>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            Pharmacist 
+                            <div class="medal-badge">
+                                <i class="fas fa-medal"></i>
+                                <span class="medal-text">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Jaipur, Lucknow, Patna, Bhopal</span>
+                    </div>
+                    <div class="job-description">
+                        We require qualified Pharmacists to dispense medications and provide pharmaceutical advice to ECHS beneficiaries at our polyclinics. The role includes maintaining inventory and ensuring proper storage of medicines.
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>480 - 600 per month</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>D.Pharm or B.Pharm with valid registration</span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <a href="#" class="apply-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        <div class="last-date">Last Date: 15 December 2025</div>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            Administrative Officer 
+                            <div class="medal-badge">
+                                <i class="fas fa-medal"></i>
+                                <span class="medal-text">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Chandigarh, Dehradun, Shimla, Raipur</span>
+                    </div>
+                    <div class="job-description">
+                        We are looking for Administrative Officers to manage the day-to-day operations at our ECHS Regional Centers. The role involves coordinating with various departments and ensuring smooth functioning of the center.
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>600 - 780 per month</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Graduate with 3 years administrative experience</span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <a href="#" class="apply-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        <div class="last-date">Last Date: 20 December 2025</div>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            Nursing Staff 
+                            <div class="medal-badge">
+                                <i class="fas fa-medal"></i>
+                                <span class="medal-text">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Guwahati, Bhubaneswar, Ranchi, Kolkata</span>
+                    </div>
+                    <div class="job-description">
+                        We are recruiting qualified Nursing Staff to provide patient care and assist doctors in treatment procedures at our ECHS Polyclinics. The role includes administering medication and monitoring patient health.
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>450 - 600 per month</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>B.Sc Nursing or Diploma in Nursing with valid registration</span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <a href="#" class="apply-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        <div class="last-date">Last Date: 10 December 2025</div>
+                    </div>
+                </div>
+                
+                <div class="job-card">
+                    <div class="job-header">
+                        <div class="job-title">
+                            Dental Officer 
+                            <div class="medal-badge">
+                                <i class="fas fa-medal"></i>
+                                <span class="medal-text">NEW</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Pune, Nagpur, Mumbai, Nashik</span>
+                    </div>
+                    <div class="job-description">
+                        We are looking for Dental Officers to provide dental care and treatment to ECHS beneficiaries. The role includes conducting dental examinations, diagnosing oral diseases, and performing necessary procedures.
+                    </div>
+                    <div class="job-details">
+                        <div class="job-detail">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>750 - 950 per month</span>
+                        </div>
+                        <div class="job-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>BDS with valid Dental Council registration</span>
+                        </div>
+                    </div>
+                    <div class="job-footer">
+                        <a href="#" class="apply-btn">Apply Now <i class="fas fa-arrow-right"></i></a>
+                        <div class="last-date">Last Date: 25 December 2025</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="application-process">
+                <h3>Application Process</h3>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Registration</div>
+                        <div class="step-description">Create an account on the ECHS recruitment portal by providing your basic details and contact information.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Fill Application Form</div>
+                        <div class="step-description">Complete the online application form with accurate personal, educational, and professional details.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Upload Documents</div>
+                        <div class="step-description">Upload scanned copies of required documents such as educational certificates, experience letters, and photographs.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Pay Application Fee</div>
+                        <div class="step-description">Pay the prescribed application fee through online payment modes. Fee exemptions are available for certain categories.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Submit Application</div>
+                        <div class="step-description">Review your application and submit it. You will receive a confirmation email with your application number.</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Selection Process</div>
+                        <div class="step-description">Shortlisted candidates will be called for written test and/or interview as per the recruitment rules.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="eligibility-criteria">
+                <h3>Eligibility Criteria</h3>
+                <ul class="criteria-list">
+                    <li class="criteria-item">
+                        <div class="criteria-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="criteria-text">
+                            <h4>Educational Qualification</h4>
+                            <p>Candidates must possess the required educational qualifications as specified for each position. Degrees must be from recognized universities or institutions.</p>
+                        </div>
+                    </li>
+                    <li class="criteria-item">
+                        <div class="criteria-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="criteria-text">
+                            <h4>Experience</h4>
+                            <p>Relevant work experience as specified in the job advertisement is mandatory for certain positions. Experience should be in a similar role and environment.</p>
+                        </div>
+                    </li>
+                    <li class="criteria-item">
+                        <div class="criteria-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="criteria-text">
+                            <h4>Professional Registration</h4>
+                            <p>For medical and paramedical positions, valid registration with respective councils (MCI, Pharmacy Council, etc.) is required.</p>
+                        </div>
+                    </li>
+                    <li class="criteria-item">
+                        <div class="criteria-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="criteria-text">
+                            <h4>Age Limit</h4>
+                            <p>The age limit varies for different positions. Age relaxations are applicable for SC/ST/OBC/Ex-servicemen candidates as per government rules.</p>
+                        </div>
+                    </li>
+                    <li class="criteria-item">
+                        <div class="criteria-icon">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="criteria-text">
+                            <h4>Computer Skills</h4>
+                            <p>Basic computer knowledge and proficiency in relevant software applications is desirable for most positions.</p>
+                        </div>
+                    </li>
+                    <li class="criteria-item">
+                        <div class="criteria-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <div class="criteria-text">
+                            <h4>Language Proficiency</h4>
+                            <p>Candidates should have good command over English and Hindi. Knowledge of regional languages is an added advantage for certain locations.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="important-dates">
+                <h3>Important Dates</h3>
+                <table class="dates-table">
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Start of Online Registration</td>
+                            <td>01 November 2024</td>
+                        </tr>
+                        <tr>
+                            <td>Last Date for Online Application</td>
+                            <td>20 December 2024</td>
+                        </tr>
+                        <tr>
+                            <td>Last Date for Fee Payment</td>
+                            <td>23 December 2024</td>
+                        </tr>
+                        <tr>
+                            <td>Admit Card Release</td>
+                            <td>05 January 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Written Examination</td>
+                            <td>15 January 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Result Declaration</td>
+                            <td>30 January 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Interview Schedule</td>
+                            <td>10-20 February 2025</td>
+                        </tr>
+                        <tr>
+                            <td>Final Result</td>
+                            <td>05 March 2025</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="contact-recruitment">
+                <h3>Contact for Recruitment Queries</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Address</h4>
+                            <p>Central Organisation, ECHS Adjutant General's Branch Integrated HQ of MoD (Army), Thimayya Marg, Near Gopinath Circle, Delhi Cantt 110010</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Helpline</h4>
+                            <p>1800-114-115 (Monday to Friday, 9:00 AM to 6:00 PM)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>recruitment@echs.gov.in</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-widget">
+                        <h3>About ECHS</h3>
+                        <p>Ex-Servicemen Contributory Health Scheme (ECHS) was launched in 2003 to provide comprehensive healthcare to ex-servicemen and their dependents.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Recruitment</a></li>
+                            <li><a href="#">Locations</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Important Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Ministry of Defence</a></li>
+                            <li><a href="#">Indian Army</a></li>
+                            <li><a href="#">Indian Navy</a></li>
+                            <li><a href="#">Indian Air Force</a></li>
+                            <li><a href="#">Department of Ex-Servicemen Welfare</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe to our newsletter for updates and announcements.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 ECHS Polyclinic Portal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Document Ready Function
+        $(document).ready(function() {
+            // Mobile menu toggle
+            $(".hamburger").click(function() {
+                $(".nav-links").toggleClass("active");
+            });
+            
+            // Update current date
+            const currentDate = new Date();
+            const formattedDate = currentDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Update the date in the important dates table
+            $('.dates-table tbody tr:first-child td:last-child').text(formattedDate);
+        });
+    </script>
+</body>
+</html>

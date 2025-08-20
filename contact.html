@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHS Polyclinic Portal - Contact Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c5f2d;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            overflow: hidden;
+        }
+        
+        .animated-bg .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .animated-bg .shape-1 {
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 12s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-3 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            top: 50%;
+            left: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Particles Animation */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        /* Header Styles */
+        .header-container {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .header-logo img {
+            height: 70px;
+            margin-right: 15px;
+        }
+        
+        .header-title {
+            text-align: center;
+            color: white;
+            flex-grow: 1;
+        }
+        
+        .header-title h1 {
+            font-size: 2.0rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-title p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        
+        .header-flag {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .header-flag img {
+            height: 70px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+        
+        /* Navigation Bar */
+        nav {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: auto;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            width: 100%;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+        }
+        
+        .nav-links a.home::before { content: '\f015'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.about::before { content: '\f05a'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.services::before { content: '\f0f1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.recruitment::before { content: '\f0b1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.locations::before { content: '\f3c5'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.contact::before { content: '\f0e0'; font-family: 'Font Awesome 5 Free'; }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #2a2a4e;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            min-width: 200px;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+        
+        .dropdown a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            color: #fff;
+            border-radius: 0;
+            text-shadow: none;
+            transform: none;
+        }
+        
+        .dropdown a:hover {
+            background: #ff00cc;
+        }
+        
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-logo img {
+            height: 50px;
+        }
+        
+        .nav-logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .nav-logo-text p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .esm-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .esm-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .esm-btn::before {
+            content: '\f2bb';
+            font-family: 'Font Awesome 5 Free';
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        @media (max-width: 992px) {
+            .hamburger { 
+                display: block; 
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2a2a4e;
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+            
+            .nav-links.active { 
+                display: flex; 
+            }
+            
+            .dropdown { 
+                position: static; 
+                display: none;
+                width: 100%;
+                margin-top: 5px;
+            }
+            
+            .nav-links li:hover .dropdown {
+                display: block;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            background: linear-gradient(135deg, rgba(26, 58, 95, 0.9), rgba(44, 95, 45, 0.8)), 
+                        url('https://tse1.mm.bing.net/th/id/OIP.1mcLBsavOypQvEW4JIlDQAHaEK?pid=Api&P=0&h=220') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            padding: 150px 0 200px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 1;
+        }
+        
+        .contact-hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .contact-hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .contact-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+        
+        .section-header p {
+            max-width: 700px;
+            margin: 25px auto 0;
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+        
+        .content-section {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+        
+        .content-section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        /* Enhanced Emergency Contact */
+        .emergency-contact {
+            background: linear-gradient(135deg, var(--danger), #c82333);
+            color: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(220, 53, 69, 0.3);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+        
+        .emergency-contact:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(220, 53, 69, 0.4);
+        }
+        
+        .emergency-contact::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.3;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+        }
+        
+        .emergency-contact h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .emergency-contact h3 i {
+            font-size: 3rem;
+            animation: pulseIcon 2s infinite;
+        }
+        
+        @keyframes pulseIcon {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        .emergency-contact p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .emergency-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Enhanced Contact Cards */
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transform: scaleX(0);
+            transition: all 0.4s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .contact-card h3 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+        
+        .contact-card h3 i {
+            color: var(--secondary);
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(44, 95, 45, 0.1), rgba(26, 58, 95, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover h3 i {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .contact-list li {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-list li:hover {
+            transform: translateX(10px);
+        }
+        
+        .contact-list li i {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-list li:hover i {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .contact-list li .contact-info {
+            flex: 1;
+        }
+        
+        .contact-list li .contact-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .contact-list li .contact-info p {
+            margin-bottom: 0;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* Enhanced Contact Form */
+        .contact-form {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .contact-form::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(26, 58, 95, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .contact-form h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-form h3 i {
+            color: var(--accent);
+            font-size: 2.5rem;
+        }
+        
+        .contact-form h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-size: 1.1rem;
+            display: block;
+        }
+        
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+            height: auto;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.2rem rgba(44, 95, 45, 0.25);
+            background-color: white;
+            transform: translateY(-2px);
+        }
+        
+        textarea.form-control {
+            resize: none;
+            min-height: 150px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-100%);
+            transition: all 0.3s;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary:hover::before {
+            transform: translateX(0);
+        }
+        
+        /* Enhanced Map Container */
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            height: 500px;
+            position: relative;
+            margin-top: 30px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(20%);
+            transition: all 0.3s ease;
+        }
+        
+        .map-container:hover iframe {
+            filter: grayscale(0%);
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 58, 95, 0.1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .map-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            max-width: 300px;
+        }
+        
+        .map-info h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .map-info p {
+            margin-bottom: 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Enhanced Timing Cards */
+        .timing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .timing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .timing-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .timing-card p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+        
+        .timing-card i {
+            color: var(--secondary);
+            font-size: 3rem;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .timing-card:hover i {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(26, 58, 95, 0.05), rgba(44, 95, 45, 0.05));
+        }
+        
+        .stat-box {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-icon {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .stat-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background-color: rgba(44, 95, 45, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .testimonial-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-card::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 5 Free';
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.2);
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            padding: 25px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #f8f9fa;
+        }
+        
+        .faq-question h4 {
+            color: var(--primary);
+            margin-bottom: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .faq-question i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer p {
+            color: var(--gray);
+            line-height: 1.8;
+            padding-bottom: 25px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        /* Floating Button */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s;
+            animation: floatBtn 3s infinite ease-in-out;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        @keyframes floatBtn {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        
+        .footer-widget h3 {
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-widget p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 18px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: all 0.3s;
+            z-index: -1;
+        }
+        
+        .social-links a:hover::before {
+            transform: scale(1);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 25px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            background: transparent;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .newsletter-form button {
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            height: 100%;
+        }
+        
+        .newsletter-form button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+        
+        .copyright {
+            margin-top: 70px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        /* Additional styles for animations */
+        .cursor {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .fa-beat {
+            animation: fa-beat 1s ease-in-out infinite;
+        }
+        
+        @keyframes fa-beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        nav.scrolled {
+            background: linear-gradient(45deg, rgba(255, 0, 204, 0.95), rgba(51, 51, 255, 0.95), rgba(0, 255, 204, 0.95), rgba(255, 204, 0, 0.95));
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-group.focused label {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .contact-hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-list li {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-list li i {
+                margin-bottom: 15px;
+            }
+            
+            .emergency-number {
+                font-size: 2.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    
+    <!-- Header -->
+    <header class="header-container">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="https://up.yimg.com/ib/th/id/OIP.z_Bq882UDqCBsBJgItOJsAHaIx?pid=Api&rs=1&c=1&qlt=95&w=98&h=116" alt="Government of India Emblem">
+            </div>
+            
+            <div class="header-title">
+                <h1>EX-SERVICEMEN CONTRIBUTORY HEALTH SCHEME
+DEPT OF ESW, MINISTRY OF DEFENCE</h1>
+                <p>Ministry of Defence, Government of India</p>
+            </div>
+            
+            <div class="header-flag">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/800px-Flag_of_India.svg.png" alt="Indian National Flag">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <button class="hamburger">☰</button>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html" class="home">Home</a>
+                </li>
+                <li>
+                    <a href="about.html" class="about">About</a>
+                </li>
+                <li>
+                    <a href="service.html" class="services">Services</a>
+                </li>
+                <li>
+                    <a href="recruitment.html" class="recruitment">Recruitment</a>
+                </li>
+                <li>
+                    <a href="location.html" class="locations">Locations</a>
+                </li>
+                <li>
+                    <a href="contact.html" class="contact active">Contact</a>
+                </li>
+                <li>
+                    <a href="esm-status.html" class="esm-btn">ESM Card Status</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1 data-aos="fade-up">Contact Us</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Get in touch with the ECHS TELANGANA & ANDHRA SUB AREA team for any queries, assistance, or feedback.</p>
+        </div>
+    </section>
+    
+    <!-- Emergency Contact Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto" data-aos="zoom-in">
+                    <div class="emergency-contact">
+                        <h3><i class="fas fa-ambulance"></i> Emergency Helpline</h3>
+                        <p>For any medical emergency, please call our 24/7 emergency helpline number</p>
+                        <div class="emergency-number">7382675624</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Our Reach</h2>
+                <p>Numbers that reflect our commitment to serving ex-servicemen and their families.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-hospital-alt"></i>
+                        </div>
+                        <span class="stat-number" data-count="25">0</span>
+                        <div class="stat-label">Polyclinics</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span class="stat-number" data-count="3.5">0</span>
+                        <div class="stat-label">Lakh Beneficiaries</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <span class="stat-number" data-count="150">0</span>
+                        <div class="stat-label">Empaneled Hospitals</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <span class="stat-number" data-count="500">0</span>
+                        <div class="stat-label">Medical Staff</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Information Section -->
+    <section class="content-section" style="background-color: #f8f9fa;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Contact Information</h2>
+                <p>Find all the important contact details for ECHS TELANGANA & ANDHRA SUB AREA.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-phone-alt"></i> Important Contacts</h3>
+                        <ul class="contact-list">
+                            <li>
+                                <i class="fas fa-user-tie"></i>
+                                <div class="contact-info">
+                                    <h4>COL VETERANS</h4>
+                                    <p>8143637755</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-building"></i>
+                                <div class="contact-info">
+                                    <h4>DIR ECHS</h4>
+                                    <p>9154079622</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-hospital"></i>
+                                <div class="contact-info">
+                                    <h4>OIC ECHS CELL</h4>
+                                    <p>9154079623</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-hands-helping"></i>
+                                <div class="contact-info">
+                                    <h4>SPARSH HELP LINE</h4>
+                                    <p>9885443199</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-envelope"></i> Email Contacts</h3>
+                        <ul class="contact-list">
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <div class="contact-info">
+                                    <h4>ECHS Email</h4>
+                                    <p>shqsecunderabad@echs.gov.in</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <div class="contact-info">
+                                    <h4>SPARSH Email</h4>
+                                    <p>helplineexservicemen@gmail.com</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-headset"></i>
+                                <div class="contact-info">
+                                    <h4>Support Email</h4>
+                                    <p>support@echs-telangana.gov.in</p>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-comment-dots"></i>
+                                <div class="contact-info">
+                                    <h4>Feedback Email</h4>
+                                    <p>feedback@echs-telangana.gov.in</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-clock"></i> Working Hours</h3>
+                        <div class="timing-card">
+                            <i class="fas fa-business-time"></i>
+                            <h4>Office Hours</h4>
+                            <p>Monday to Saturday: 9:00 AM - 5:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                        <div class="timing-card">
+                            <i class="fas fa-hospital"></i>
+                            <h4>Polyclinic Hours</h4>
+                            <p>Monday to Saturday: 8:00 AM - 4:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                        <div class="timing-card">
+                            <i class="fas fa-pills"></i>
+                            <h4>Pharmacy Hours</h4>
+                            <p>Monday to Saturday: 8:00 AM - 3:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>What Our Beneficiaries Say</h2>
+                <p>Hear from the ex-servicemen and their families who have benefited from our services.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The ECHS team in Telangana has been extremely supportive. The medical facilities are top-notch and the staff is very caring."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">RS</div>
+                            <div class="author-info">
+                                <h4>Col. Rajesh Sharma</h4>
+                                <p>Retired Army Officer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "As a dependent, I'm grateful for the comprehensive healthcare coverage. The process is smooth and the staff is always helpful."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SP</div>
+                            <div class="author-info">
+                                <h4>Sunita Patel</h4>
+                                <p>Wife of Retired Officer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The emergency helpline saved my life during a medical crisis. Quick response and excellent care. Thank you ECHS!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MK</div>
+                            <div class="author-info">
+                                <h4>Maj. Kiran Mehta</h4>
+                                <p>Retired Navy Officer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form & Map Section -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Get in Touch</h2>
+                <p>Send us a message and we'll get back to you as soon as possible.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="contact-form">
+                        <h3><i class="fas fa-paper-plane"></i> Send us a Message</h3>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name">Your Name</label>
+                                        <input type="text" class="form-control" id="name" placeholder="Enter Your Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email">Your Email</label>
+                                        <input type="email" class="form-control" id="email" placeholder="Enter Your Email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Enter Your Phone Number">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" class="form-control" id="subject" placeholder="Enter Subject" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea class="form-control" id="message" rows="5" placeholder="Enter Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="contact-card">
+                        <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+                        <p><strong>Regional Centre - Secunderabad</strong></p>
+                        <p>Directorate of ECHS, Integrated Headquarters of MoD (Army), Secunderabad - 500003</p>
+                        
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.404735938922!2d78.49668531487755!3d17.440299988046724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99daea98d267%3A0xae93b78391baf0c2!2sSecunderabad!5e0!3m2!1sen!2sin!4v1634567890123!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                            <div class="map-overlay"></div>
+                            <div class="map-info">
+                                <h4>Regional Centre</h4>
+                                <p>Secunderabad, Telangana</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about ECHS services and facilities.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="faq-question">
+                            <h4>How do I apply for an ECHS Smart Card?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can apply for an ECHS Smart Card online through the official ECHS website. You will need to provide necessary documents including service number, discharge details, and personal information. The process is simple and user-friendly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="faq-question">
+                            <h4>What documents are required for medical claims?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>For medical claims, you need to submit original bills, doctor's prescription, ECHS card copy, discharge summary (if hospitalized), and other relevant medical reports. Make sure to file the claim within the stipulated time frame.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="faq-question">
+                            <h4>How can I check my ECHS card status?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can check your ECHS card status online through the official ECHS portal. Enter your service number and registered mobile number to track the status of your application.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="faq-question">
+                            <h4>What are the working hours of ECHS polyclinics?</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ECHS polyclinics are open from Monday to Saturday, 8:00 AM to 4:00 PM. They remain closed on Sundays and public holidays. Pharmacy services are available from 8:00 AM to 3:00 PM on working days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="footer-widget">
+                        <h3>About ECHS</h3>
+                        <p>Ex-Servicemen Contributory Health Scheme (ECHS) was launched in 2003 to provide comprehensive healthcare to ex-servicemen and their dependents.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="footer-widget">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Recruitment</a></li>
+                            <li><a href="telangana-andhra.html">Locations</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="footer-widget">
+                        <h3>Important Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Ministry of Defence</a></li>
+                            <li><a href="#">Indian Army</a></li>
+                            <li><a href="#">Indian Navy</a></li>
+                            <li><a href="#">Indian Air Force</a></li>
+                            <li><a href="#">Department of Ex-Servicemen Welfare</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="footer-widget">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe to our newsletter for updates and announcements.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ECHS Polyclinic Portal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating Button -->
+    <a href="https://wa.me/917382675624" class="floating-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 1000,
+                once: true
+            });
+            
+            // Initialize Particles
+            particlesJS('particles-js', {
+                particles: {
+                    number: {
+                        value: 80,
+                        density: {
+                            enable: true,
+                            value_area: 800
+                        }
+                    },
+                    color: {
+                        value: '#1a3a5f'
+                    },
+                    shape: {
+                        type: 'circle'
+                    },
+                    opacity: {
+                        value: 0.5,
+                        random: false
+                    },
+                    size: {
+                        value: 3,
+                        random: true
+                    },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: '#1a3a5f',
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: 'none',
+                        random: false,
+                        straight: false,
+                        out_mode: 'out',
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: 'canvas',
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: 'grab'
+                        },
+                        onclick: {
+                            enable: true,
+                            mode: 'push'
+                        },
+                        resize: true
+                    },
+                    modes: {
+                        grab: {
+                            distance: 140,
+                            line_linked: {
+                                opacity: 1
+                            }
+                        },
+                        push: {
+                            particles_nb: 4
+                        }
+                    }
+                },
+                retina_detect: true
+            });
+            
+            // Mobile menu toggle
+            $(".hamburger").click(function() {
+                $(".nav-links").toggleClass("active");
+            });
+            
+            // Contact form submission
+            $("#contactForm").submit(function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = $("#name").val();
+                const email = $("#email").val();
+                const phone = $("#phone").val();
+                const subject = $("#subject").val();
+                const message = $("#message").val();
+                
+                // Simple validation
+                if (name && email && subject && message) {
+                    // Show success message with animation
+                    const successMessage = `
+                        <div class="alert alert-success alert-dismissible fade show" role="alert" data-aos="fade-down">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>Success!</strong> Your message has been sent successfully. We'll get back to you soon.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    `;
+                    
+                    $(this).prepend(successMessage);
+                    
+                    // Reset form
+                    $(this).trigger("reset");
+                    
+                    // Remove success message after 5 seconds
+                    setTimeout(function() {
+                        $(".alert-success").alert('close');
+                    }, 5000);
+                } else {
+                    // Show error message
+                    const errorMessage = `
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert" data-aos="fade-down">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            <strong>Error!</strong> Please fill in all required fields.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    `;
+                    
+                    $(this).prepend(errorMessage);
+                    
+                    // Remove error message after 5 seconds
+                    setTimeout(function() {
+                        $(".alert-danger").alert('close');
+                    }, 5000);
+                }
+            });
+            
+            // FAQ Accordion
+            $(".faq-question").click(function() {
+                const faqItem = $(this).parent();
+                const isActive = faqItem.hasClass("active");
+                
+                // Close all FAQ items
+                $(".faq-item").removeClass("active");
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.addClass("active");
+                }
+            });
+            
+            // Animate stats counter
+            function animateCounter() {
+                $('.stat-number').each(function () {
+                    $(this).prop('Counter', 0).animate({
+                        Counter: $(this).data('count')
+                    }, {
+                        duration: 2000,
+                        easing: 'swing',
+                        step: function (now) {
+                            $(this).text(now.toFixed(1));
+                        }
+                    });
+                });
+            }
+            
+            // Initialize counter animation when stats section is in viewport
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter();
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statsObserver.observe(document.querySelector('.stats-section'));
+            
+            // Smooth scrolling for anchor links
+            $('a[href^="#"]').on('click', function(event) {
+                const target = $(this.getAttribute('href'));
+                if (target.length) {
+                    event.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 80
+                    }, 1000);
+                }
+            });
+            
+            // Add scroll effect to navigation
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 100) {
+                    $('nav').addClass('scrolled');
+                } else {
+                    $('nav').removeClass('scrolled');
+                }
+            });
+            
+            // Form input focus effects
+            $('.form-control').focus(function() {
+                $(this).parent('.form-group').addClass('focused');
+            }).blur(function() {
+                $(this).parent('.form-group').removeClass('focused');
+            });
+            
+            // Newsletter form submission
+            $('.newsletter-form button').click(function(e) {
+                e.preventDefault();
+                const email = $('.newsletter-form input').val();
+                
+                if (email) {
+                    alert('Thank you for subscribing to our newsletter!');
+                    $('.newsletter-form input').val('');
+                } else {
+                    alert('Please enter your email address.');
+                }
+            });
+            
+            // Add hover effect to contact cards
+            $('.contact-card').hover(
+                function() {
+                    $(this).find('i').addClass('fa-beat');
+                },
+                function() {
+                    $(this).find('i').removeClass('fa-beat');
+                }
+            );
+            
+            // Add typing effect to hero text
+            const heroText = "Get in touch with the ECHS TELANGANA & ANDHRA SUB AREA team";
+            let charIndex = 0;
+            const typingElement = $('.contact-hero p');
+            
+            function typeText() {
+                if (charIndex < heroText.length) {
+                    typingElement.html(heroText.substring(0, charIndex + 1) + '<span class="cursor">|</span>');
+                    charIndex++;
+                    setTimeout(typeText, 50);
+                } else {
+                    typingElement.html(heroText);
+                }
+            }
+            
+            // Start typing effect when page loads
+            setTimeout(typeText, 1000);
+            
+            // Add parallax effect to hero section
+            $(window).scroll(function() {
+                const scrolled = $(this).scrollTop();
+                $('.contact-hero').css('background-position-y', -(scrolled * 0.5) + 'px');
+            });
+            
+            // Add ripple effect to buttons
+            $('.btn-primary, .esm-btn').click(function(e) {
+                const ripple = $('<span class="ripple"></span>');
+                const offset = $(this).offset();
+                const x = e.pageX - offset.left;
+                const y = e.pageY - offset.top;
+                
+                ripple.css({
+                    top: y,
+                    left: x
+                });
+                
+                $(this).append(ripple);
+                
+                setTimeout(function() {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

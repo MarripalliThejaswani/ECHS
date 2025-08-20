@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Ex-Servicemen Contributory Health Scheme</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c5f2d;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            overflow: hidden;
+        }
+        
+        .animated-bg .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .animated-bg .shape-1 {
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 12s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-3 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            top: 50%;
+            left: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Header-specific styles */
+        .header-container {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .header-logo img {
+            height: 70px;
+            margin-right: 15px;
+        }
+        
+        .header-title {
+            text-align: center;
+            color: white;
+            flex-grow: 1;
+        }
+        
+        .header-title h1 {
+            font-size: 2.0rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-title p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        
+        .header-flag {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .header-flag img {
+            height: 70px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+        }
+        
+        /* Navigation */
+        nav {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: auto;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            width: 100%;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+        }
+        
+        .nav-links a.home::before { content: '\f015'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.about::before { content: '\f05a'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.services::before { content: '\f0f1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.recruitment::before { content: '\f0b1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.locations::before { content: '\f3c5'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.contact::before { content: '\f0e0'; font-family: 'Font Awesome 5 Free'; }
+        
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #2a2a4e;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            min-width: 200px;
+            z-index: 100;
+            padding: 10px 0;
+        }
+        
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+        
+        .dropdown a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            color: #fff;
+            border-radius: 0;
+            text-shadow: none;
+            transform: none;
+        }
+        
+        .dropdown a:hover {
+            background: #ff00cc;
+        }
+        
+        .esm-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .esm-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .esm-btn::before {
+            content: '\f2bb';
+            font-family: 'Font Awesome 5 Free';
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        @media (max-width: 992px) {
+            .hamburger { 
+                display: block; 
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2a2a4e;
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+            
+            .nav-links.active { 
+                display: flex; 
+            }
+            
+            .dropdown { 
+                position: static; 
+                display: none;
+                width: 100%;
+                margin-top: 5px;
+            }
+            
+            .nav-links li:hover .dropdown {
+                display: block;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            padding: 200px 0;
+            background: linear-gradient(135deg, rgba(26, 58, 95, 0.9), rgba(44, 95, 45, 0.8)), 
+                        url('https://wallpapers.com/images/featured/indian-army-35e82zy24xfm0pgi.jpg') no-repeat center center;
+            background-size: cover;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 1.2s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Services Section */
+        .services-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary), var(--primary));
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(44, 95, 45, 0.1), rgba(26, 58, 95, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover .service-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: scale(1.1);
+        }
+        
+        .service-icon i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover .service-icon i {
+            color: white;
+        }
+        
+        .service-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .service-content {
+            margin-bottom: 20px;
+        }
+        
+        .service-content p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: var(--gray);
+        }
+        
+        .document-list {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .document-list h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .document-list h4 i {
+            color: var(--accent);
+        }
+        
+        .document-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .document-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+        .document-list li i {
+            color: var(--secondary);
+            margin-right: 10px;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+        
+        .process-steps {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .process-steps h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .process-steps h4 i {
+            color: var(--accent);
+        }
+        
+        .step-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .step-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+        
+        .step-list li::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .service-link:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .service-link i {
+            transition: all 0.3s;
+        }
+        
+        .service-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        .quick-links {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .quick-links h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .quick-link-item {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .quick-link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quick-link-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(44, 95, 45, 0.1), rgba(26, 58, 95, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            transition: all 0.3s;
+        }
+        
+        .quick-link-item:hover .quick-link-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transform: scale(1.1);
+        }
+        
+        .quick-link-icon i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            transition: all 0.3s;
+        }
+        
+        .quick-link-item:hover .quick-link-icon i {
+            color: white;
+        }
+        
+        .quick-link-item h4 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .quick-link-item p {
+            margin-bottom: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .quick-link-item a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .quick-link-item a:hover {
+            color: var(--secondary);
+        }
+        
+        .contact-info {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(10px);
+            background-color: rgba(44, 95, 45, 0.05);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .contact-text p {
+            margin-bottom: 0;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        
+        .footer-widget h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-widget p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: all 0.3s;
+            z-index: -1;
+        }
+        
+        .social-links a:hover::before {
+            transform: scale(1);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .newsletter-form button {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 991px) {
+            .service-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header-container">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="https://up.yimg.com/ib/th/id/OIP.z_Bq882UDqCBsBJgItOJsAHaIx?pid=Api&rs=1&c=1&qlt=95&w=98&h=116" alt="Government of India Emblem">
+            </div>
+            
+            <div class="header-title">
+                <h1>EX-SERVICEMEN CONTRIBUTORY HEALTH SCHEME
+DEPT OF ESW, MINISTRY OF DEFENCE</h1>
+                <p>Ministry of Defence, Government of India</p>
+            </div>
+            
+            <div class="header-flag">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/800px-Flag_of_India.svg.png" alt="Indian National Flag">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="hamburger">☰</button>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html" class="home">Home</a>
+                </li>
+                <li>
+                    <a href="about.html" class="about">About</a>
+                </li>
+                <li>
+                    <a href="service.html" class="services active">Services</a>
+                </li>
+                <li>
+                    <a href="recruitment.html" class="recruitment">Recruitment</a>
+                </li>
+                <li>
+                    <a href="location.html" class="locations">Locations</a>
+                </li>
+                <li>
+                    <a href="contact.html" class="contact">Contact</a>
+                </li>
+                <li>
+                    <a href="esm-status.html" class="esm-btn">ESM Card Status</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Our Services</h1>
+                <p>Comprehensive healthcare services for ex-servicemen and their dependents</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="services-container">
+            <div class="section-title">
+                <h2>ECHS Services</h2>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="service-title">ECHS Smart Card Application</h3>
+                </div>
+                <div class="service-content">
+                    <p>Apply for your ECHS Smart Card online through our streamlined application process. The Smart Card provides access to healthcare services at empanelled hospitals and polyclinics across the country.</p>
+                </div>
+                <div class="document-list">
+                    <h4><i class="fas fa-file-alt"></i> Documents Required for Online Application</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Mobile Number & E-mail ID</li>
+                        <li><i class="fas fa-check-circle"></i> ESM Passport Size Photo</li>
+                        <li><i class="fas fa-check-circle"></i> Digital Signature</li>
+                        <li><i class="fas fa-check-circle"></i> Date of Enrollment & Date of Discharge</li>
+                        <li><i class="fas fa-check-circle"></i> ESM Type of Pension & ESM Unit</li>
+                        <li><i class="fas fa-check-circle"></i> ESM Record Office & PPO No</li>
+                        <li><i class="fas fa-check-circle"></i> Disability Status & Blood Group</li>
+                        <li><i class="fas fa-check-circle"></i> PAN No & Adhaar No</li>
+                        <li><i class="fas fa-check-circle"></i> Drug Allergies Information</li>
+                        <li><i class="fas fa-check-circle"></i> Bank Account Details</li>
+                        <li><i class="fas fa-check-circle"></i> Regional Centre & Parent Polyclinic</li>
+                        <li><i class="fas fa-check-circle"></i> Permanent & Present Addresses</li>
+                        <li><i class="fas fa-check-circle"></i> Old ECHS Card Detail / Number</li>
+                    </ul>
+                </div>
+                <div class="document-list">
+                    <h4><i class="fas fa-users"></i> Details of Dependents</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Mobile Number / Email ID / Digital Sign</li>
+                        <li><i class="fas fa-check-circle"></i> Dependent Income and Marital Status</li>
+                        <li><i class="fas fa-check-circle"></i> Dependent PAN Card / Adhaar Card Details</li>
+                        <li><i class="fas fa-check-circle"></i> Dependent Blood Group / Drug Allergies</li>
+                    </ul>
+                </div>
+                <a href="#" class="service-link">Apply for ECHS Smart Card <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-file-medical-alt"></i>
+                    </div>
+                    <h3 class="service-title">Hospital Claim Submission</h3>
+                </div>
+                <div class="service-content">
+                    <p>Submit your hospital claims for emergency or non-empanelled hospital treatments. Our streamlined process ensures quick processing and reimbursement of your medical expenses.</p>
+                </div>
+                <div class="document-list">
+                    <h4><i class="fas fa-file-alt"></i> Documents Required for Emergency/Non-Empanelled Hospital Claim</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Contingent Bill</li>
+                        <li><i class="fas fa-check-circle"></i> Personal Application</li>
+                        <li><i class="fas fa-check-circle"></i> ECHS Card Photocopy</li>
+                        <li><i class="fas fa-check-circle"></i> Aadhar Card Photocopy</li>
+                        <li><i class="fas fa-check-circle"></i> Cancelled Cheque</li>
+                        <li><i class="fas fa-check-circle"></i> Emergency Admission Certificate from Hospital</li>
+                        <li><i class="fas fa-check-circle"></i> EIR (Emergency Intimation Report) from Nearest Polyclinic within 48 Hours</li>
+                        <li><i class="fas fa-check-circle"></i> Admission/Discharge Summary (Including Date & Time)</li>
+                        <li><i class="fas fa-check-circle"></i> Bill Summary/Final Bill with Other Bills in Original</li>
+                        <li><i class="fas fa-check-circle"></i> All Receipts of Payments</li>
+                        <li><i class="fas fa-check-circle"></i> All Reports in Original (Pathology, Radiology, MRI, CT Scan etc)</li>
+                        <li><i class="fas fa-check-circle"></i> Stickers or Invoice of Implants (if any)</li>
+                        <li><i class="fas fa-check-circle"></i> Other Medicinal Documents</li>
+                        <li><i class="fas fa-check-circle"></i> All X Rays and 2D Reports</li>
+                        <li><i class="fas fa-check-circle"></i> OT notes (if applicable)</li>
+                        <li><i class="fas fa-check-circle"></i> CP Notes and SPO2 Charts in Respect of COVID Cases</li>
+                    </ul>
+                </div>
+                <a href="#" class="service-link">Submit Hospital Claim <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3 class="service-title">Medicine Claim</h3>
+                </div>
+                <div class="service-content">
+                    <p>Submit your medicine claims for reimbursement of expenses incurred on prescribed medicines. Our process is designed to be simple and efficient.</p>
+                </div>
+                <div class="document-list">
+                    <h4><i class="fas fa-file-alt"></i> Medicine Claim Documents</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Doctor Prescription</li>
+                        <li><i class="fas fa-check-circle"></i> Bills in Original in the Name of Patient</li>
+                        <li><i class="fas fa-check-circle"></i> Contingent Bill</li>
+                        <li><i class="fas fa-check-circle"></i> Copy of ECHS Card of Patient</li>
+                        <li><i class="fas fa-check-circle"></i> Cancelled Cheque</li>
+                    </ul>
+                </div>
+                <a href="#" class="service-link">Submit Medicine Claim <i class="fas fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-laptop-medical"></i>
+                    </div>
+                    <h3 class="service-title">Online Claim Submission</h3>
+                </div>
+                <div class="service-content">
+                    <p>Submit your medicine or hospital claims online through our secure portal. The online process is convenient and allows you to track your claim status easily.</p>
+                </div>
+                <div class="process-steps">
+                    <h4><i class="fas fa-tasks"></i> Online Claim Submission Process</h4>
+                    <ol class="step-list">
+                        <li>Visit the ECHS online claim portal: https://www.echsbpa.utiitsl.com/ECHS/</li>
+                        <li>Click on "For Individual Reimbursement of Medical Claim"</li>
+                        <li>Enter your ECHS Card Number & Registered Mobile Number</li>
+                        <li>Click on "Get OTP"</li>
+                        <li>Enter OTP received and submit to login for claim upload</li>
+                        <li>Fill & Upload the following details:
+                            <ul>
+                                <li>Admission / OPD visit details</li>
+                                <li>ECHS Card copy</li>
+                                <li>Prescription</li>
+                                <li>NA Certificate from Pharmacy countered signed by OIC</li>
+                                <li>Bill details</li>
+                                <li>Bank details</li>
+                            </ul>
+                        </li>
+                        <li>Upload All documents</li>
+                        <li>Accept terms & Conditions (Check Box)</li>
+                        <li>Print Contingent Bill</li>
+                        <li>Click on Submit</li>
+                        <li>Claim ID will be generated</li>
+                        <li>Submit claim document in original to polyclinic (Please write Claim ID No on Contingent bill and get it counter signed by OIC)</li>
+                        <li>Polyclinic will verify the document and process further</li>
+                        <li>Beneficiary will get SMS on every step till amount is credited/ Observation if any</li>
+                    </ol>
+                </div>
+                <a href="https://www.echsbpa.utiitsl.com/ECHS/" target="_blank" class="service-link">Submit Online Claim <i class="fas fa-external-link-alt"></i></a>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-header">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="service-title">Claim Status Check</h3>
+                </div>
+                <div class="service-content">
+                    <p>Check the status of your medicine or hospital claims online. Our system provides real-time updates on the progress of your claim.</p>
+                </div>
+                <div class="process-steps">
+                    <h4><i class="fas fa-tasks"></i> How to Check Claim Status</h4>
+                    <ol class="step-list">
+                        <li>OPEN GOOGLE (In any Web Browser)</li>
+                        <li>TYPE (ECHS CLAIM STATUS) & Enter</li>
+                        <li>OR Visit: https://www.echsbpa.utiitsl.com/ECHS/GuestLogin.jsp</li>
+                        <li>Fill the following details:
+                            <ul>
+                                <li>Enter just numeric part of the service number. For eg. if it is 'AB78698N' just enter 78698</li>
+                                <li>Select the Criteria (Claim ID OR card ID)</li>
+                                <li>If you want to Enter Card ID then just numeric part of the card number. For eg. if it is 'HY0000896969' just enter 896969</li>
+                            </ul>
+                        </li>
+                        <li>ENTER 'CAPTCHA'</li>
+                        <li>CLICK ON 'SUBMIT' BUTTON</li>
+                        <li>YOUR CLAIM STATUS WILL BE DISPLAYED ON SCREEN</li>
+                    </ol>
+                </div>
+                <a href="https://www.echsbpa.utiitsl.com/ECHS/GuestLogin.jsp" target="_blank" class="service-link">Check Claim Status <i class="fas fa-external-link-alt"></i></a>
+            </div>
+            
+            <div class="quick-links">
+                <h3>Quick Links</h3>
+                <div class="quick-links-grid">
+                    <div class="quick-link-item">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>ECHS Official Website</h4>
+                        <p>Visit the official ECHS website for more information</p>
+                        <a href="https://www.echs.gov.in/" target="_blank">Visit Website <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="quick-link-item">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h4>SPARSH Portal</h4>
+                        <p>Access the SPARSH portal for pension-related services</p>
+                        <a href="https://sparsh.defencepension.gov.in/" target="_blank">Visit SPARSH <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="quick-link-item">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h4>Claim Submission</h4>
+                        <p>Submit your medical claims online</p>
+                        <a href="https://www.echsbpa.utiitsl.com/ECHS/" target="_blank">Submit Claim <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                    <div class="quick-link-item">
+                        <div class="quick-link-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
+                        <h4>Find Polyclinic</h4>
+                        <p>Locate the nearest ECHS polyclinic</p>
+                        <a href="#" target="_blank">Find Now <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Address</h4>
+                            <p>Central Organisation, ECHS Adjutant General's Branch Integrated HQ of MoD (Army), Thimayya Marg, Near Gopinath Circle, Delhi Cantt 110010</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Helpline</h4>
+                            <p>1800-114-115 (Monday to Friday, 9:00 AM to 6:00 PM)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <p>info@echs.gov.in</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-widget">
+                        <h3>About ECHS</h3>
+                        <p>Ex-Servicemen Contributory Health Scheme (ECHS) was launched in 2003 to provide comprehensive healthcare to ex-servicemen and their dependents.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="recruitment.html">Recruitment</a></li>
+                            <li><a href="#">Locations</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Important Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="https://www.echs.gov.in/" target="_blank">ECHS Official Website</a></li>
+                            <li><a href="https://sparsh.defencepension.gov.in/" target="_blank">SPARSH Portal</a></li>
+                            <li><a href="#">Ministry of Defence</a></li>
+                            <li><a href="#">Department of Ex-Servicemen Welfare</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe to our newsletter for updates and announcements.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 ECHS Polyclinic Portal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap & jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Document Ready Function
+        $(document).ready(function() {
+            // Mobile menu toggle
+            $(".hamburger").click(function() {
+                $(".nav-links").toggleClass("active");
+            });
+        });
+    </script>
+</body>
+</html>

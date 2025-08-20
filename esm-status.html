@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESM Card Status - ECHS Polyclinic Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #2c5f2d;
+            --accent: #d4af37;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .animated-bg .shape {
+            position: absolute;
+            opacity: 0.1;
+        }
+        
+        .animated-bg .shape-1 {
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 12s infinite ease-in-out;
+        }
+        
+        .animated-bg .shape-3 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            top: 50%;
+            left: 10%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Header Styling */
+        .header-container {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .header-logo img {
+            height: 70px;
+            margin-right: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .header-title {
+            text-align: center;
+            color: white;
+            flex-grow: 1;
+        }
+        
+        .header-title h1 {
+            font-size: 2.0rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-title p {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+            opacity: 0.9;
+        }
+        
+        .header-flag {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .header-flag img {
+            height: 70px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 3px;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Navigation */
+        nav {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            padding: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: gradientShift 15s ease infinite;
+            width: 100%;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.2);
+            text-shadow: 0 0 10px #fff, 0 0 20px #ff00cc;
+        }
+        
+        .nav-links a.home::before { content: '\f015'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.about::before { content: '\f05a'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.services::before { content: '\f0f1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.recruitment::before { content: '\f0b1'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.locations::before { content: '\f3c5'; font-family: 'Font Awesome 5 Free'; }
+        .nav-links a.contact::before { content: '\f0e0'; font-family: 'Font Awesome 5 Free'; }
+        
+        .esm-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .esm-btn:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .esm-btn::before {
+            content: '\f2bb';
+            font-family: 'Font Awesome 5 Free';
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            font-size: 1.8rem;
+            position: relative;
+            animation: slideInLeft 0.5s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--dark);
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .form-control {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: #f8f9fa;
+            width: 100%;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.2rem rgba(44, 95, 45, 0.25);
+            background-color: white;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            z-index: -1;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-primary::before {
+            transform: scaleX(0);
+            transform-origin: right;
+        }
+        
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            z-index: 1;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .status-container {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .status-header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .status-body {
+            padding: 25px;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            border-left: 5px solid var(--success);
+            animation: fadeIn 0.5s ease-out 0.2s both;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .info-row:nth-child(1) { animation-delay: 0.3s; }
+        .info-row:nth-child(2) { animation-delay: 0.4s; }
+        .info-row:nth-child(3) { animation-delay: 0.5s; }
+        .info-row:nth-child(4) { animation-delay: 0.6s; }
+        .info-row:nth-child(5) { animation-delay: 0.7s; }
+        
+        .info-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .info-row strong {
+            width: 180px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .info-row span {
+            color: var(--gray);
+            flex: 1;
+        }
+        
+        .instructions {
+            background-color: rgba(255, 193, 7, 0.1);
+            border-left: 5px solid var(--warning);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-out 0.8s both;
+        }
+        
+        .instructions h4 {
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .otp-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            transition: all 0.3s;
+            animation: bounceIn 0.5s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .otp-input:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.2rem rgba(44, 95, 45, 0.25);
+        }
+        
+        .countdown {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 500;
+            color: var(--gray);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .resend-link {
+            color: var(--secondary);
+            cursor: pointer;
+            text-decoration: underline;
+            transition: all 0.3s;
+        }
+        
+        .resend-link:hover {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+            animation: shake 0.5s ease-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            border-left: 5px solid var(--success);
+            color: var(--success);
+        }
+        
+        .alert-error {
+            background-color: rgba(220, 53, 69, 0.1);
+            border-left: 5px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            position: relative;
+            animation: fadeIn 0.5s ease-out 1s both;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            z-index: 1;
+            animation: expandWidth 1s ease-out 1.2s both;
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; left: 50%; }
+            to { width: 100%; left: 0; }
+        }
+        
+        .process-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 22%;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .process-step:nth-child(1) { animation-delay: 1.4s; }
+        .process-step:nth-child(2) { animation-delay: 1.5s; }
+        .process-step:nth-child(3) { animation-delay: 1.6s; }
+        .process-step:nth-child(4) { animation-delay: 1.7s; }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: pulse 2s infinite;
+        }
+        
+        .step-label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        /* Floating Icons */
+        .floating-icons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+        }
+        
+        .floating-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .floating-icon:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0 0;
+            position: relative;
+            overflow: hidden;
+            margin-top: auto;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+        }
+        
+        .footer-widget h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-widget p {
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+        
+        .footer-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: all 0.3s;
+            z-index: 1;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .footer-links a:hover::before {
+            width: 100%;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 25px;
+        }
+        
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .social-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: all 0.3s;
+            z-index: -1;
+        }
+        
+        .social-links a:hover::before {
+            transform: scale(1);
+        }
+        
+        .social-links a:hover {
+            transform: translateY(-5px);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .newsletter-form button {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+        
+        .copyright {
+            margin-top: 60px;
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        .sms-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            width: 320px;
+            overflow: hidden;
+            animation: zoomIn 0.3s ease-out;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        .sms-header {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sms-content {
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .sms-message {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        /* Pattern text for ECHS */
+        .pattern-text {
+            background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffcc, #ffcc00);
+            background-size: 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 8s ease infinite;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes confettiFall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg); 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100vh) rotate(720deg); 
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .hamburger { 
+                display: block; 
+            }
+            
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #2a2a4e;
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+            
+            .nav-links.active { 
+                display: flex; 
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-title h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header-title p {
+                font-size: 1rem;
+            }
+            
+            .header-logo img, .header-flag img {
+                height: 50px;
+            }
+            
+            .otp-container {
+                justify-content: center;
+            }
+            
+            .process-steps {
+                flex-wrap: wrap;
+            }
+            
+            .process-step {
+                width: 48%;
+                margin-bottom: 30px;
+            }
+            
+            .info-row {
+                flex-direction: column;
+            }
+            
+            .info-row strong {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .sms-modal {
+                width: 90%;
+            }
+            
+            .floating-icons {
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .floating-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="header-container">
+        <div class="header-content">
+            <div class="header-logo">
+                <img src="https://up.yimg.com/ib/th/id/OIP.z_Bq882UDqCBsBJgItOJsAHaIx?pid=Api&rs=1&c=1&qlt=95&w=98&h=116" alt="Government of India Emblem">
+            </div>
+            
+            <div class="header-title">
+                <h1><span class="pattern-text">EX-SERVICEMEN CONTRIBUTORY HEALTH SCHEME</span></h1>
+                <p>Ministry of Defence, Government of India</p>
+            </div>
+            
+            <div class="header-flag">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/800px-Flag_of_India.svg.png" alt="Indian National Flag">
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <button class="hamburger">☰</button>
+            
+            <ul class="nav-links">
+                <li>
+                    <a href="index.html" class="home">Home</a>
+                </li>
+                <li>
+                    <a href="about.html" class="about">About</a>
+                </li>
+                <li>
+                    <a href="service.html" class="services">Services</a>
+                </li>
+                <li>
+                    <a href="recruitment.html" class="recruitment">Recruitment</a>
+                </li>
+                <li>
+                    <a href="location.html" class="locations">Locations</a>
+                </li>
+                <li>
+                    <a href="contact.html" class="contact">Contact</a>
+                </li>
+                <li>
+                    <a href="esm-status.html" class="esm-btn active">ESM Card Status</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2 class="card-title">ESM Card Status Check</h2>
+            
+            <div id="alertBox"></div>
+            
+            <form id="phoneForm">
+                <div class="form-group">
+                    <label for="phoneNumber"><i class="fas fa-mobile-alt me-2"></i>Registered Mobile Number</label>
+                    <input type="tel" class="form-control" id="phoneNumber" placeholder="Enter your registered mobile number" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-2"></i>Send OTP</button>
+            </form>
+            
+            <form id="otpForm" style="display: none;">
+                <div class="form-group">
+                    <label><i class="fas fa-shield-alt me-2"></i>Enter OTP Sent to Your Phone</label>
+                    <div class="otp-container">
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                        <input type="text" class="otp-input" maxlength="1" required>
+                    </div>
+                    <div class="countdown">
+                        OTP valid for: <span id="countdown">02:00</span>
+                    </div>
+                    <div class="text-center mt-3">
+                        Didn't receive OTP? <span class="resend-link" id="resendOtp">Resend OTP</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary"><i class="fas fa-check-circle me-2"></i>Verify OTP</button>
+                <button type="button" class="btn btn-outline" id="changeNumber"><i class="fas fa-arrow-left me-2"></i>Change Number</button>
+            </form>
+            
+            <div class="status-container" id="statusResult">
+                <div class="status-header">
+                    <h3><i class="fas fa-check-circle me-2"></i> Your ESM Card is Ready for Collection!</h3>
+                </div>
+                <div class="status-body">
+                    <div class="info-row">
+                        <strong><i class="fas fa-id-card me-2"></i>Card Number:</strong>
+                        <span>ECHS/2023/DEL/789456</span>
+                    </div>
+                    <div class="info-row">
+                        <strong><i class="fas fa-tasks me-2"></i>Status:</strong>
+                        <span>Approved and Ready for Collection</span>
+                    </div>
+                    <div class="info-row">
+                        <strong><i class="fas fa-hospital me-2"></i>Polyclinic:</strong>
+                        <span>Delhi Cantonment</span>
+                    </div>
+                    <div class="info-row">
+                        <strong><i class="fas fa-calendar-alt me-2"></i>Collection Date:</strong>
+                        <span>15th October 2023 onwards</span>
+                    </div>
+                    <div class="info-row">
+                        <strong><i class="fas fa-user me-2"></i>Contact Person:</strong>
+                        <span>Mr. Sharma - 011-25673421</span>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h4><i class="fas fa-info-circle me-2"></i>Collection Process</h4>
+                    <ol>
+                        <li>Visit the designated polyclinic during working hours (9 AM to 4 PM, Monday to Saturday)</li>
+                        <li>Carry your original service documents and identity proof</li>
+                        <li>Provide your service number and show this status page</li>
+                        <li>Complete biometric verification process</li>
+                        <li>Collect your ESM Smart Card</li>
+                    </ol>
+                </div>
+                
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-icon">1</div>
+                        <div class="step-label">Visit Polyclinic</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">2</div>
+                        <div class="step-label">Document Verification</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">3</div>
+                        <div class="step-label">Biometric Verification</div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-icon">4</div>
+                        <div class="step-label">Card Collection</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Icons -->
+    <div class="floating-icons">
+        <div class="floating-icon" title="Help">
+            <i class="fas fa-question"></i>
+        </div>
+        <div class="floating-icon" title="Download Status">
+            <i class="fas fa-download"></i>
+        </div>
+        <div class="floating-icon" title="Emergency Contact">
+            <i class="fas fa-phone-alt"></i>
+        </div>
+    </div>
+
+    <!-- SMS Notification Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sms-modal" id="smsModal">
+        <div class="close-modal" id="closeModal">&times;</div>
+        <div class="sms-header">
+            <i class="fas fa-comment-sms"></i>
+            <h4 class="mb-0">Message</h4>
+        </div>
+        <div class="sms-content">
+            <p class="mb-2">From: ECHS-ADMIN</p>
+            <div class="sms-message">
+                <p>Your OTP for ECHS portal is: <strong id="otpDisplay">123456</strong></p>
+                <p class="small text-muted mb-0">Valid for 2 minutes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-widget">
+                        <h3>About <span class="pattern-text">ECHS</span></h3>
+                        <p>Ex-Servicemen Contributory Health Scheme (ECHS) was launched in 2003 to provide comprehensive healthcare to ex-servicemen and their dependents.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#recruitment">Recruitment</a></li>
+                            <li><a href="#locations">Locations</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Important Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Ministry of Defence</a></li>
+                            <li><a href="#">Indian Army</a></li>
+                            <li><a href="#">Indian Navy</a></li>
+                            <li><a href="#">Indian Air Force</a></li>
+                            <li><a href="#">Department of Ex-Servicemen Welfare</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget">
+                        <h3>Newsletter</h3>
+                        <p>Subscribe to our newsletter for updates and announcements.</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your Email">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ECHS Polyclinic Portal. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneForm = document.getElementById('phoneForm');
+            const otpForm = document.getElementById('otpForm');
+            const statusResult = document.getElementById('statusResult');
+            const alertBox = document.getElementById('alertBox');
+            const changeNumberBtn = document.getElementById('changeNumber');
+            const resendOtpBtn = document.getElementById('resendOtp');
+            const countdownEl = document.getElementById('countdown');
+            const otpInputs = document.querySelectorAll('.otp-input');
+            const smsModal = document.getElementById('smsModal');
+            const overlay = document.getElementById('overlay');
+            const closeModal = document.getElementById('closeModal');
+            const otpDisplay = document.getElementById('otpDisplay');
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            let countdown;
+            let timeLeft = 120; // 2 minutes in seconds
+            let generatedOtp = '';
+            let currentPhoneNumber = '';
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Generate a random 6-digit OTP
+            function generateOtp() {
+                return Math.floor(100000 + Math.random() * 900000).toString();
+            }
+            
+            // Create confetti effect
+            function createConfetti() {
+                const colors = ['#ff00cc', '#3333ff', '#00ffcc', '#ffcc00', '#1a3a5f', '#2c5f2d', '#d4af37'];
+                const container = document.body;
+                
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                    container.appendChild(confetti);
+                    
+                    // Remove confetti after animation completes
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+            
+            // OTP input navigation
+            otpInputs.forEach((input, index) => {
+                input.addEventListener('input', () => {
+                    if (input.value.length === 1 && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                });
+                
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Backspace' && input.value === '' && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+                });
+            });
+            
+            // Phone form submission
+            phoneForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const phoneNumber = document.getElementById('phoneNumber').value;
+                currentPhoneNumber = phoneNumber;
+                
+                // Simple validation
+                if (!phoneNumber || phoneNumber.length !== 10) {
+                    showAlert('Please enter a valid 10-digit mobile number', 'error');
+                    return;
+                }
+                
+                // Generate OTP
+                generatedOtp = generateOtp();
+                
+                // Show SMS notification with OTP
+                otpDisplay.textContent = generatedOtp;
+                smsModal.style.display = 'block';
+                overlay.style.display = 'block';
+                
+                // Hide phone form, show OTP form after a delay
+                setTimeout(() => {
+                    phoneForm.style.display = 'none';
+                    otpForm.style.display = 'block';
+                    smsModal.style.display = 'none';
+                    overlay.style.display = 'none';
+                    
+                    // Start countdown
+                    startCountdown();
+                }, 3000);
+            });
+            
+            // OTP form submission
+            otpForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get OTP value
+                let enteredOtp = '';
+                otpInputs.forEach(input => {
+                    enteredOtp += input.value;
+                });
+                
+                // Simple validation
+                if (enteredOtp.length !== 6) {
+                    showAlert('Please enter the complete 6-digit OTP', 'error');
+                    return;
+                }
+                
+                // Verify OTP
+                if (enteredOtp === generatedOtp) {
+                    // Show status
+                    otpForm.style.display = 'none';
+                    statusResult.style.display = 'block';
+                    
+                    // Clear countdown
+                    clearInterval(countdown);
+                    
+                    // Create celebration effect
+                    createConfetti();
+                } else {
+                    showAlert('Invalid OTP. Please try again.', 'error');
+                }
+            });
+            
+            // Change number button
+            changeNumberBtn.addEventListener('click', function() {
+                otpForm.style.display = 'none';
+                phoneForm.style.display = 'block';
+                clearInterval(countdown);
+                resetOtpFields();
+            });
+            
+            // Resend OTP button
+            resendOtpBtn.addEventListener('click', function() {
+                // Generate new OTP
+                generatedOtp = generateOtp();
+                
+                // Show SMS notification with new OTP
+                otpDisplay.textContent = generatedOtp;
+                smsModal.style.display = 'block';
+                overlay.style.display = 'block';
+                
+                // Hide after 3 seconds
+                setTimeout(() => {
+                    smsModal.style.display = 'none';
+                    overlay.style.display = 'none';
+                }, 3000);
+                
+                // Reset countdown
+                clearInterval(countdown);
+                timeLeft = 120;
+                startCountdown();
+                
+                // Clear OTP fields
+                resetOtpFields();
+                
+                showAlert('New OTP has been sent to your mobile number', 'success');
+            });
+            
+            // Close modal
+            closeModal.addEventListener('click', function() {
+                smsModal.style.display = 'none';
+                overlay.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            overlay.addEventListener('click', function() {
+                smsModal.style.display = 'none';
+                overlay.style.display = 'none';
+            });
+            
+            function startCountdown() {
+                updateCountdown();
+                
+                countdown = setInterval(function() {
+                    timeLeft--;
+                    updateCountdown();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(countdown);
+                        showAlert('OTP has expired. Please request a new one.', 'error');
+                    }
+                }, 1000);
+            }
+            
+            function updateCountdown() {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                countdownEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft < 30) {
+                    countdownEl.style.color = '#dc3545';
+                }
+            }
+            
+            function resetOtpFields() {
+                otpInputs.forEach(input => {
+                    input.value = '';
+                });
+                otpInputs[0].focus();
+            }
+            
+            function showAlert(message, type) {
+                alertBox.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+                alertBox.style.display = 'block';
+                
+                // Hide alert after 5 seconds
+                setTimeout(() => {
+                    alertBox.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
